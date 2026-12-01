@@ -120,9 +120,15 @@ under every language path, so nothing is language specific.
   installs and a 19.5 MB one fails; the upstream manifest generator refuses
   to publish more than 16 MB.
 - **"Error while caching site." after a console restart** (User's Guide mode,
-  self-signed certificate): the page opens from the cached copy and works; the
-  background update check does not reach the host (cause not yet confirmed).
-  The cached copy stays in use until a check succeeds.
+  self-signed certificate): the page opens from the cached copy and works, but
+  the update check fails. The guide accepts the self-signed certificate only
+  for a page it loads from the network; after a restart the page comes from
+  the cache, so the first network request is the background manifest check,
+  and the console ends that TLS handshake with a fatal *Unknown CA* alert (no
+  HTTP request reaches the host). The cached copy therefore stays in use. To
+  deliver a new version, clear the cached copy (next item) so the guide loads
+  the page from the network again. Hosts with a certificate the console
+  trusts, such as GitHub Pages, update normally.
 - **Stale or broken cached copy** (an old version keeps loading, or caching
   fails every time): clear it with the *Browser appcache remover* payload
   (listed in the payload menu of any working umtx2 host), restart the

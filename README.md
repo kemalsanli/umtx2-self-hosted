@@ -98,6 +98,26 @@ This image only speaks HTTP on port 80 (mapped to your chosen `HOST_PORT`). If y
 - **Cloudflare Tunnel** — zero-port-forwarding, free TLS at the edge
 - **nginx + certbot** — classic setup
 
+## Using the PS5 User's Guide (DNS)
+
+Instead of typing the URL, you can open this host from **Settings → User's Guide**:
+
+1. In your DNS server (AdGuard Home, Pi-hole, dnsmasq…), rewrite `manuals.playstation.net` to the machine that runs the front end below.
+2. The User's Guide loads over **HTTPS on port 443**, so put an HTTPS front end in front of this container. A self-signed certificate is enough: the console accepted one in our tests. For example with Caddy:
+   ```caddy
+   https://manuals.playstation.net {
+       tls internal
+       reverse_proxy localhost:8080
+   }
+   ```
+3. The console opens `/document/<language>/ps5/` (for example `/document/tr/ps5/` on a Turkish console). nginx serves the same site under every language path, so the offline cache works whatever the console language is.
+
+Keep the rest of the PlayStation domains blocked as you normally do; only `manuals.playstation.net` needs to resolve to your host.
+
+## Offline use
+
+After the first load the PS5 keeps an offline copy of the site (AppCache, ~15.6 MB): the jailbreak itself plus **Payload Manager, ShadowMountPlus, kstuff-ng, ftpsrv, etaHEN and nanoDNS**, tagged "Offline" in the payload list. Other payloads are fetched from this host when you send them. Turn on **Run Payload Manager after jailbreak** on the landing page if you want Payload Manager (and its autoload list) to start right after the jailbreak.
+
 ## Notes
 
 - **Switching between hosts wipes the PS5 AppCache.** The PS5 browser stores an AppCache per origin. If you used to load this from GitHub Pages, the PS5 will still hold that old cache for that origin — that's fine, your new self-hosted origin starts a fresh cache. If you want to clear the old cache, send the `appcache-remove` payload from the GitHub-Pages-hosted UI before switching.

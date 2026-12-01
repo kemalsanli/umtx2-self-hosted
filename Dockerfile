@@ -15,7 +15,12 @@ COPY entrypoint.sh    /usr/local/bin/entrypoint.sh
 COPY update.sh        /usr/local/bin/update.sh
 COPY crontab          /etc/crontabs/root
 
-RUN chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/update.sh
+# Strip Windows line endings: a checkout with CRLF (Git for Windows with
+# core.autocrlf, or a ZIP download) breaks the scripts' shebang ("exec
+# /usr/local/bin/entrypoint.sh failed: No such file or directory") and the
+# crontab. .gitattributes keeps them LF in new clones; this covers the rest.
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh /usr/local/bin/update.sh /etc/crontabs/root \
+    && chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/update.sh
 
 ENV REPO_URL=https://github.com/kemalsanli/umtx2.git \
     REPO_REF=main \

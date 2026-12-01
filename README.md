@@ -142,6 +142,11 @@ docker compose exec umtx2 tail -f /var/log/cron.log
 docker compose up -d --build
 ```
 
+**Windows: `exec /usr/local/bin/entrypoint.sh failed: No such file or directory`.**
+Git for Windows checked the scripts out with CRLF line endings. Fixed in the
+image build: `git pull`, then rebuild with `docker compose build --no-cache`
+and `docker compose up -d`.
+
 ## License
 
 This scaffolding is MIT. The mirrored content is whatever license the upstream `umtx2` repo carries (currently MIT).

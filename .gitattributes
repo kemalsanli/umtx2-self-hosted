@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Files copied into the Linux image must keep LF line endings, also on
+# Windows checkouts (core.autocrlf=true would turn them into CRLF)
+*.sh       text eol=lf
+crontab    text eol=lf
+nginx.conf text eol=lf
+Dockerfile text eol=lf

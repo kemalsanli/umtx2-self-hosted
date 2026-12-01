@@ -116,9 +116,25 @@ Instead of typing the URL, you can open this host from **Settings → User's Gui
 
 Keep the rest of the PlayStation domains blocked as you normally do; only `manuals.playstation.net` needs to resolve to your host.
 
+## A Media tile for your host
+
+The **Add UMTX2 to Media** button above the payload list adds a tile that opens the public host (`https://kemalsanli.github.io/umtx2/`), not your server. For a tile that opens your own host, build a small shortcut payload with your address using [ps5-shortcut-payload-creator](https://github.com/kemalsanli/ps5-shortcut-payload-creator):
+
+1. Set up the PS5 Payload SDK on a PC (Linux, macOS, or Windows with WSL), as described in that project's README.
+2. Build the payload with the address you open on the PS5:
+   ```sh
+   git clone https://github.com/kemalsanli/ps5-shortcut-payload-creator.git
+   cd ps5-shortcut-payload-creator
+   make URL=http://192.168.1.10:8080/ TITLE_NAME="UMTX2 Local" TITLE_ID=UMTL00001
+   ```
+   Put in your server's IP and port. With the User's Guide mode, `URL=https://manuals.playstation.net/document/en/ps5/` works too.
+3. Jailbreak the console, then send `shortcut.elf` to it: `make send PS5_HOST=<ps5-ip>`, any tool that sends a file to port 9021, or Payload Manager.
+
+The console shows "UMTX2 Local was added to Media" and the tile appears in the Media tab. Building again with the same `TITLE_ID` updates the tile (for example after the server's address changed); delete it from the home screen like any other tile. Keep your own `TITLE_ID` rather than `UMTX00001`, which the public button uses, so both tiles can exist side by side.
+
 ## Offline use
 
-After the first load the PS5 keeps an offline copy of the site (AppCache, ~15.6 MB): the jailbreak itself plus **Payload Manager, ShadowMountPlus, kstuff-ng, ftpsrv, etaHEN and nanoDNS**, tagged "Offline" in the payload list. Other payloads are fetched from this host when you send them. Turn on **Run Payload Manager after jailbreak** on the landing page if you want Payload Manager (and its autoload list) to start right after the jailbreak.
+After the first load the PS5 keeps an offline copy of the site (AppCache, ~15.7 MB): the jailbreak itself plus **Payload Manager, ShadowMountPlus, kstuff-ng, ftpsrv, etaHEN and nanoDNS**, tagged "Offline" in the payload list. Other payloads are fetched from this host when you send them. Turn on **Run Payload Manager after jailbreak** on the landing page if you want Payload Manager (and its autoload list) to start right after the jailbreak, and **Jailbreak as soon as the page opens** under it to have the page do all of it by itself.
 
 ## Notes
 

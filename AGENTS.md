@@ -26,10 +26,10 @@ container port 80, published on `HOST_PORT` (default 8080).
 Ask the user how the PS5 will open the page:
 
 - **URL mode** — the user types an address in a PS5 browser view. Plain HTTP,
-  no DNS work. Go to step 2, then stop.
+  no DNS work. Do step 2 (and step 4 for a home screen tile).
 - **User's Guide mode** — the user opens *Settings → User's Guide* and the
   guide is redirected to this host. Needs a DNS rewrite and an HTTPS front end.
-  Do steps 2 and 3.
+  Do steps 2 and 3 (and step 4 for a home screen tile).
 
 Most PS5 users have no direct way to open an arbitrary URL, so User's Guide
 mode is the common case.
@@ -112,9 +112,27 @@ under every language path, so nothing is language specific.
    Done when the front end's access log shows `GET /document/<lang>/ps5/`
    followed by the manifest and every file it lists with status 200.
 
+## 4. Media tile for this host (optional)
+
+Offer it when the user wants to open this host from the home screen. The
+**Add UMTX2 to Media** button in the page adds a tile for the public host
+(`https://kemalsanli.github.io/umtx2/`), never for this server, so build one
+with [ps5-shortcut-payload-creator](https://github.com/kemalsanli/ps5-shortcut-payload-creator)
+and follow its `AGENTS.md`, with:
+
+- `URL`: the address the user opens on the PS5: `http://<server-ip>:<HOST_PORT>/`
+  in URL mode, `https://manuals.playstation.net/document/en/ps5/` in User's
+  Guide mode.
+- `TITLE_NAME="UMTX2 Local"` and `TITLE_ID=UMTL00001`, unless the user wants
+  others. Never `UMTX00001`: that is the public button's tile.
+
+It needs the PS5 Payload SDK on the user's PC and a jailbroken console to
+send to. Done when the console shows *"UMTX2 Local was added to Media"* and
+the tile opens this host.
+
 ## Console behaviour (reference)
 
-- **Offline copy.** The page uses an HTML5 AppCache (~15.6 MB: site,
+- **Offline copy.** The page uses an HTML5 AppCache (~15.7 MB: site,
   Payload Manager, ShadowMountPlus, kstuff-ng, ftpsrv, etaHEN, nanoDNS). Once
   cached, the guide opens without the host. On a PS5, a 15.6 MB appcache
   installs and a 19.5 MB one fails; the upstream manifest generator refuses

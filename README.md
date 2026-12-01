@@ -2,6 +2,8 @@
 
 Self-hosted runner for [kemalsanli/umtx2](https://github.com/kemalsanli/umtx2) — a web-based PS5 jailbreak host.
 
+Setting this up with an AI agent? Point it at [`AGENTS.md`](AGENTS.md): the deployment runbook with the checks for each step.
+
 This repo contains only the deployment scaffolding (nginx + git + cron in a Docker container). The actual jailbreak content is cloned at runtime from the upstream `umtx2` repo and pulled every 12 hours so your instance stays in sync without rebuilding the image.
 
 ## What you get

@@ -1,4 +1,6 @@
-FROM nginx:1.30-alpine
+# Fully qualified: podman (and other daemons without unqualified-search
+# registries) refuse the short name "nginx:1.30-alpine".
+FROM docker.io/library/nginx:1.30-alpine
 
 # busybox in the base image already provides crond, wget, and flock.
 # We only need git for clone/pull and tini to reap crond's children
